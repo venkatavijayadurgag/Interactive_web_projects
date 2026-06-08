@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive World Population Explorer</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Country information panel">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="eyebrow">Global atlas</p>
+          <h1>World Population Explorer</h1>
+        </div>
+      </div>
+
+      <form class="search-panel" id="searchForm">
+        <label for="countrySearch">Search country</label>
+        <div class="search-row">
+          <input id="countrySearch" type="search" placeholder="Japan, Brazil, Sweden..." autocomplete="off">
+          <button id="searchButton" type="submit">Search</button>
+        </div>
+      </form>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        Click the map or search for a country.
+      </div>
+
+      <section class="info-card" id="infoCard">
+        <div class="empty-state" id="emptyState">
+          <span class="pulse-dot"></span>
+          <p>Country details will appear here.</p>
+        </div>
+
+        <div class="country-details" id="countryDetails" hidden>
+          <div class="flag-frame">
+            <img id="flag" src="" alt="">
+          </div>
+
+          <div class="country-heading">
+            <p id="officialName"></p>
+            <h2 id="countryName"></h2>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span>Population</span>
+              <strong id="population"></strong>
+            </div>
+            <div class="detail-item">
+              <span>Capital</span>
+              <strong id="capital"></strong>
+            </div>
+            <div class="detail-item">
+              <span>Region</span>
+              <strong id="region"></strong>
+            </div>
+            <div class="detail-item">
+              <span>Coordinates</span>
+              <strong id="coordinates"></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map" aria-label="Interactive world map"></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

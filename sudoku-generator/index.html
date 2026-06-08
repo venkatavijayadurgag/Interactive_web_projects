@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <div class="brand">
+        <span>Sudoku</span>
+        <h1>Puzzle Maker</h1>
+        <p>Generate a valid board, solve it, and verify your answers.</p>
+      </div>
+
+      <div class="controls">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <button id="newGameBtn" type="button">New Game</button>
+        <button id="resetBtn" type="button">Reset Puzzle</button>
+        <button id="checkBtn" type="button">Check Solution</button>
+        <button id="hintBtn" type="button">Hint</button>
+        <div class="toggles">
+          <label class="toggle">
+            <input id="notesToggle" type="checkbox" />
+            <span class="slider"></span>
+            <span class="label-text">Notes</span>
+          </label>
+
+          <label class="toggle">
+            <input id="pauseToggle" type="checkbox" />
+            <span class="slider"></span>
+            <span class="label-text">Pause</span>
+          </label>
+
+          <label class="toggle">
+            <input id="darkToggle" type="checkbox" />
+            <span class="slider"></span>
+            <span class="label-text">Light Mode</span>
+          </label>
+
+          <label class="toggle">
+            <input id="candidatesToggle" type="checkbox" />
+            <span class="slider"></span>
+            <span class="label-text">Show Candidates</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback">
+        Ready to generate a new puzzle.
+      </div>
+    </aside>
+
+    <main class="board-area">
+      <div id="sudokuBoard" class="board-grid"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

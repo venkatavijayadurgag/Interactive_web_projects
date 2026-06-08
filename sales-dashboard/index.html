@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Sales Analytics</p>
+        <h1>Modern Sales Dashboard</h1>
+      </div>
+      <div class="header-meta">
+        <div class="year-control">
+          <label for="yearSelector">Year</label>
+          <select id="yearSelector"></select>
+        </div>
+        <span id="displayYear">April 2026</span>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <div class="card-title">Total Revenue</div>
+        <div class="card-value" id="totalRevenue">$0</div>
+        <div class="card-note">Compared to last month</div>
+      </article>
+      <article class="summary-card">
+        <div class="card-title">Total Orders</div>
+        <div class="card-value" id="totalOrders">0</div>
+        <div class="card-note">Processed this period</div>
+      </article>
+      <article class="summary-card">
+        <div class="card-title">Customers</div>
+        <div class="card-value" id="customers">0</div>
+        <div class="card-note">Active customers this month</div>
+      </article>
+      <article class="summary-card">
+        <div class="card-title">Growth Rate</div>
+        <div class="card-value" id="growthRate">0%</div>
+        <div class="card-note">Revenue increase vs last year</div>
+      </article>
+      <article class="summary-card">
+        <div class="card-title">Last Year Revenue</div>
+        <div class="card-value" id="lastYearRevenue">$0</div>
+        <div class="card-note">Previous year comparison</div>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h2>Monthly Sales</h2>
+          <span>Bar Chart</span>
+        </div>
+        <canvas id="monthlySalesChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h2>Revenue Trend</h2>
+          <span>Line Chart</span>
+        </div>
+        <canvas id="revenueTrendChart"></canvas>
+      </div>
+
+      <div class="chart-card small-card">
+        <div class="chart-card-header">
+          <h2>Product Categories</h2>
+          <span>Pie Chart</span>
+        </div>
+        <canvas id="categoryPieChart"></canvas>
+      </div>
+
+      <div class="chart-card small-card">
+        <div class="chart-card-header">
+          <h2>Market Share</h2>
+          <span>Doughnut Chart</span>
+        </div>
+        <canvas id="marketShareChart"></canvas>
+      </div>
+
+      <div class="chart-card full-width">
+        <div class="chart-card-header">
+          <h2>Product Performance</h2>
+          <span>Radar Chart</span>
+        </div>
+        <canvas id="productRadarChart"></canvas>
+      </div>
+
+      <div class="chart-card full-width">
+        <div class="chart-card-header">
+          <h2>5-Year Revenue Trend</h2>
+          <span>Historical Chart</span>
+        </div>
+        <canvas id="fiveYearChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quicksort Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <h1>🔀 Quicksort Visualizer</h1>
+        <p>Watch the Quicksort algorithm in action</p>
+      </div>
+    </header>
+
+    <div class="input-section">
+      <h2>📥 Input Your Array</h2>
+      <div class="input-controls">
+        <div class="input-group">
+          <label for="arrayInput">Enter Array (comma-separated):</label>
+          <input 
+            id="arrayInput" 
+            type="text" 
+            placeholder="e.g., 64, 34, 25, 12, 22, 11, 90"
+            class="array-input"
+          >
+          <button id="loadArrayBtn" class="btn btn-primary">Load Array</button>
+        </div>
+        <div class="input-divider">OR</div>
+        <div class="input-group">
+          <label for="sizeInput">Generate Random Array:</label>
+          <div class="size-control">
+            <input 
+              id="sizeInput" 
+              type="range" 
+              min="10" 
+              max="150" 
+              value="50"
+              class="slider"
+            >
+            <span id="sizeValue">50</span>
+            <button id="generateBtn" class="btn btn-primary">Generate</button>
+          </div>
+        </div>
+      </div>
+      <div id="currentArray" class="current-array">
+        Current Array: [<span id="arrayDisplay"></span>]
+      </div>
+    </div>
+
+    <div class="process-display">
+      <div class="process-item">
+        <span class="label">Steps:</span>
+        <span id="stepCounter" class="value">0</span>
+      </div>
+      <div class="process-item">
+        <span class="label">Pivot:</span>
+        <span id="pivotValue" class="value">-</span>
+      </div>
+      <div class="process-item">
+        <span class="label">Left Pointer:</span>
+        <span id="leftPointer" class="value">-</span>
+      </div>
+      <div class="process-item">
+        <span class="label">Right Pointer:</span>
+        <span id="rightPointer" class="value">-</span>
+      </div>
+      <div class="process-item">
+        <span class="label">Current Operation:</span>
+        <span id="currentOp" class="value">-</span>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="control-group">
+        <label for="speedInput">Animation Speed:</label>
+        <input 
+          id="speedInput" 
+          type="range" 
+          min="1" 
+          max="100" 
+          value="50"
+          class="slider"
+        >
+        <span id="speedValue">50ms</span>
+      </div>
+
+      <div class="button-group">
+        <button id="startBtn" class="btn btn-success">Start Sorting</button>
+        <button id="resetBtn" class="btn btn-warning">Reset</button>
+      </div>
+
+      <div class="info-box">
+        <p id="stats">Comparisons: 0 | Swaps: 0 | Status: Ready</p>
+      </div>
+    </div>
+
+    <div class="visualization">
+      <div id="arrayContainer" class="array-container"></div>
+    </div>
+
+    <div class="steps-container">
+      <div class="steps-header">
+        <h2>📋 Iteration Steps</h2>
+        <div class="steps-controls">
+          <button id="clearStepsBtn" class="btn btn-small">Clear Log</button>
+          <label for="autoScrollToggle" class="toggle-label">
+            <input id="autoScrollToggle" type="checkbox" checked>
+            Auto Scroll
+          </label>
+        </div>
+      </div>
+      <div id="stepsLog" class="steps-log"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="legend">
+        <div class="legend-item">
+          <div class="color-box default"></div>
+          <span>Default</span>
+        </div>
+        <div class="legend-item">
+          <div class="color-box pivot"></div>
+          <span>Pivot</span>
+        </div>
+        <div class="legend-item">
+          <div class="color-box comparing"></div>
+          <span>Comparing</span>
+        </div>
+        <div class="legend-item">
+          <div class="color-box sorted"></div>
+          <span>Sorted</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
